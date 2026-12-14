@@ -86,10 +86,10 @@ footer{font-size:14px;color:var(--mute)}
 <section id="out" class="band">
   <div class="wrap">
     <h2>Resumo do seu briefing</h2>
-    <p class="lead">Confira abaixo. Ao tocar em “Enviar pelo WhatsApp”, escolha o contato do designer. Se tiver imagens de referência (prints, fotos, logos que gosta), mande junto na mesma conversa.</p>
+    <p class="lead">Confira abaixo. Ao tocar em “Enviar pelo WhatsApp”, a conversa abre direto com o designer Gusttavo Teles. Se tiver imagens de referência (prints, fotos, logos que gosta), mande junto na mesma conversa.</p>
     <pre id="sum"></pre>
     <div class="acts">
-      <a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <a class="btn" id="wa" href="https://wa.me/5562981956642" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
       <button class="btn o" id="copy" type="button">Copiar texto</button>
       <button class="btn o" id="clear" type="button">Apagar respostas</button>
     </div>
@@ -223,7 +223,7 @@ function sync(){
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
  const t=summary();
  document.getElementById('sum').textContent=t;
- document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(t);
+ document.getElementById('wa').href='https://wa.me/5562981956642?text='+encodeURIComponent(t);
  progress();
 }
 const form=document.getElementById('form');
