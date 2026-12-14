@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing da nova marca</title>
+<meta name="description" content="Formulário de briefing para a nova identidade visual do salão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Great+Vibes&family=Montserrat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170f11);--ink:light-dark(#1d1416,#f6eef0);--mute:light-dark(#6d5d61,#bfaeb2);
+--wine:light-dark(#a3283a,#e0566a);--deep:#7c1828;--blush:light-dark(#fbeef0,#2a1a1d);--line:light-dark(#ead7db,#3d2a2e);
+--card:light-dark(#ffffff,#1f1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--deep);color:#fff}
+header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center}
+.mark{width:clamp(92px,16vw,150px);aspect-ratio:1;border-radius:50%;background:#c9404f;display:grid;place-items:center;text-align:center;color:#fff;font:italic 500 clamp(18px,3.4vw,30px)/1 "Playfair Display",serif;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.mark small{display:block;font-size:.5em;margin-top:4px}
+h1{font:600 clamp(32px,5.4vw,50px)/1.05 "Playfair Display",serif;margin:0 0 12px}
+header p{margin:0;max-width:60ch;color:#f5dfe3}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--blush);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--wine);transition:width .3s}
+nav span{font-size:14px;color:var(--mute);white-space:nowrap}
+nav a{font-size:14px;color:var(--wine);font-weight:700;text-decoration:none;white-space:nowrap}
+section{border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--blush)}
+h2{font:600 clamp(26px,3.6vw,34px)/1.1 "Playfair Display",serif;margin:0 0 6px;color:var(--wine)}
+.lead{margin:0 0 24px;color:var(--mute)}
+.f{margin:0 0 26px}
+.f>label,.f>.q{display:block;font-weight:700;margin-bottom:4px}
+.hint{display:block;font-size:14px;color:var(--mute);margin-bottom:8px;font-weight:400}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px color-mix(in srgb,var(--wine) 25%,transparent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px "DM Sans",sans-serif;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.tile{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;min-height:44px}
+.tile[aria-pressed=true]{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine)}
+.sw{display:flex;height:44px;border-radius:9px;overflow:hidden;margin-bottom:8px}
+.sw b{flex:1}
+.tile strong{display:block;font-size:15px}
+.tile em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.spec{display:grid;place-items:center;height:70px;border-radius:9px;background:var(--blush);margin-bottom:8px;color:var(--wine);font-size:26px;overflow:hidden;white-space:nowrap}
+section:nth-of-type(even) .spec{background:var(--bg)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px;font-size:15px}
+.sl span:last-child{text-align:right}
+input[type=range]{width:100%;accent-color:var(--wine);height:44px}
+#out{background:var(--deep);color:#fff}
+#out h2{color:#fff}
+#out .lead{color:#f5dfe3}
+pre{white-space:pre-wrap;background:rgba(0,0,0,.25);border-radius:14px;padding:18px;font:14px/1.5 "DM Sans",sans-serif;max-height:440px;overflow:auto;margin:0 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px "DM Sans",sans-serif;border:2px solid #fff;background:#fff;color:var(--deep);cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;color:#fff}
+.ok{min-height:1.5em;margin:12px 0 0;color:#ffd7de}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:520px){header .wrap{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sl input{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true"><div>Rhaví<small>Cabeleireiros</small></div></div>
+    <div>
+      <h1>Briefing da nova marca</h1>
+      <p>Conte para nós como você imagina a nova identidade do salão. Não existe resposta certa: responda do seu jeito, pule o que não souber e, no final, envie o resumo pelo WhatsApp. Leva uns 15 minutos e suas respostas ficam salvas neste aparelho enquanto você preenche.</p>
+    </div>
+  </div>
+</header>
+<nav aria-label="Progresso"><div class="wrap"><div class="bar"><i id="prog"></i></div><span id="pct">0% respondido</span><a href="#out">Enviar</a></div></nav>
+<main id="form"></main>
+<section id="out" class="band">
+  <div class="wrap">
+    <h2>Resumo do seu briefing</h2>
+    <p class="lead">Confira abaixo. Ao tocar em “Enviar pelo WhatsApp”, escolha o contato do designer. Se tiver imagens de referência (prints, fotos, logos que gosta), mande junto na mesma conversa.</p>
+    <pre id="sum"></pre>
+    <div class="acts">
+      <a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="btn o" id="copy" type="button">Copiar texto</button>
+      <button class="btn o" id="clear" type="button">Apagar respostas</button>
+    </div>
+    <p class="ok" id="msg" role="status"></p>
+  </div>
+</section>
+<footer class="band"><div class="wrap">Dúvidas sobre alguma pergunta? Pode responder do jeito que entender, ou deixar em branco e conversamos depois.</div></footer>
+
+<script>
+{
+const S=[
+ {id:'salao',t:'Sobre você e o salão',d:'Para começar, o básico.',f:[
+  {k:'resp',type:'text',l:'Seu nome'},
+  {k:'whats',type:'tel',l:'Seu WhatsApp'},
+  {k:'antigo',type:'text',l:'Nome atual do salão',v:'Rhaví Cabeleireiros'},
+  {k:'novo',type:'text',l:'Nome do novo salão',h:'Se ainda não decidiu, escreva as opções que está pensando.'},
+  {k:'pron',type:'text',l:'Como o nome se pronuncia e o que significa?',h:'Tem alguma história por trás do nome?'},
+  {k:'slogan',type:'text',l:'Quer uma frase junto do nome?',h:'Ex.: “Beauty Studio”, “Espaço de beleza”, um slogan… ou nada.'},
+  {k:'tempo',type:'text',l:'Há quanto tempo o salão existe?'},
+  {k:'local',type:'text',l:'Bairro / endereço em Goiânia'}
+ ]},
+ {id:'mudanca',t:'Por que mudar',d:'Entender o motivo ajuda a acertar o rumo da nova marca.',f:[
+  {k:'motivo',type:'multi',l:'O que levou à mudança?',h:'Pode marcar mais de um.',o:['Mudança de nome','Visual ficou ultrapassado','Quero atrair outro público','Ampliamos os serviços','Mudança de endereço ou reforma','Nova sociedade ou gestão','Me diferenciar da concorrência','Valorizar o preço dos serviços','Outro']},
+  {k:'motivoTxt',type:'area',l:'Conte com suas palavras o motivo da mudança'},
+  {k:'incomoda',type:'area',l:'O que mais te incomoda na marca atual?'},
+  {k:'manter',type:'multi',l:'O que você gostaria de manter da marca atual?',o:['A cor vermelha','A letra cursiva / itálica','O formato redondo','Parte do nome','Nada, quero algo totalmente novo']}
+ ]},
+ {id:'publico',t:'Serviços e clientes',d:'Para quem é o salão e o que ele faz de melhor.',f:[
+  {k:'servicos',type:'multi',l:'Serviços que o salão oferece (ou vai oferecer)',o:['Corte','Coloração / mechas','Tratamentos capilares','Escova e penteados','Unhas','Sobrancelhas','Cílios','Maquiagem','Epilação / depilação','Estética facial','Noivas e festas','Masculino','Infantil'],v:['Corte','Coloração / mechas','Unhas','Sobrancelhas','Maquiagem','Epilação / depilação']},
+  {k:'carro',type:'text',l:'Qual é o carro-chefe do salão?',h:'O serviço pelo qual vocês são mais conhecidos ou querem ser.'},
+  {k:'idade',type:'multi',l:'Faixa de idade das clientes',o:['Até 20','20 a 30','30 a 40','40 a 55','Acima de 55']},
+  {k:'perfil',type:'area',l:'Como é a sua cliente ideal?',h:'Profissão, estilo de vida, o que valoriza, onde mora, quanto investe em beleza…'},
+  {k:'sentir',type:'area',l:'Como você quer que a cliente se sinta ao entrar no salão?'}
+ ]},
+ {id:'personalidade',t:'Personalidade da marca',d:'Se o salão fosse uma pessoa, como ela seria?',f:[
+  {k:'escalas',type:'scales',l:'Arraste para o lado que mais combina',o:[['Clássica','Moderna'],['Delicada','Marcante'],['Acessível','Exclusiva / premium'],['Discreta','Ousada'],['Séria','Descontraída'],['Romântica','Minimalista']]},
+  {k:'adj',type:'multi',l:'Escolha até 5 palavras que combinam com a marca',o:['Elegante','Sofisticada','Acolhedora','Moderna','Jovem','Divertida','Natural','Luxuosa','Empoderada','Minimalista','Romântica','Ousada','Delicada','Atemporal','Exclusiva','Profissional']},
+  {k:'tres',type:'text',l:'Em 3 palavras suas, o que o salão é?'}
+ ]},
+ {id:'cores',t:'Cores',d:'Toque nas paletas que te atraem. É só um ponto de partida.',f:[
+  {k:'paleta',type:'pal',l:'Paletas que você gosta',o:[
+   ['Vinho e rosé',['#7c1828','#c9404f','#f3c9cf','#fbeef0']],
+   ['Nude e dourado',['#c8a07a','#e8d3bf','#f7efe7','#b08d57']],
+   ['Preto e dourado',['#141414','#3a3a3a','#c9a45c','#f4ead7']],
+   ['Rosa e preto',['#e2337a','#f7b6cf','#1b1b1b','#ffffff']],
+   ['Terracota e areia',['#b5573a','#dd9a76','#efd9c3','#5a3a2e']],
+   ['Verde-oliva e off-white',['#55603a','#8f9a6a','#e7e4d3','#f7f5ec']],
+   ['Lilás e prata',['#6d4c8c','#b9a2d3','#e9e1f3','#c0c0c8']],
+   ['Branco e cinza',['#ffffff','#e5e5e5','#9a9a9a','#2d2d2d']]
+  ]},
+  {k:'amo',type:'text',l:'Cores que você ama'},
+  {k:'odeio',type:'text',l:'Cores que você NÃO quer de jeito nenhum'}
+ ]},
+ {id:'logo',t:'Estilo da logomarca',d:'Como você imagina o desenho da nova marca.',f:[
+  {k:'estilo',type:'tiles',l:'Que tipo de logo te agrada?',h:'Pode marcar mais de um.',o:[
+   ['Só o nome','Tipográfica, a palavra é o desenho','<span style="font:600 24px Playfair Display,serif">Nome</span>'],
+   ['Monograma','Iniciais entrelaçadas','<span style="font:600 italic 34px Playfair Display,serif">R</span>'],
+   ['Símbolo + nome','Um ícone ao lado ou acima do nome','<svg width="120" height="40" viewBox="0 0 120 40"><circle cx="18" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3"/><rect x="42" y="14" width="70" height="12" rx="6" fill="currentColor"/></svg>'],
+   ['Selo / emblema','Nome dentro de um círculo ou moldura','<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="30" r="19" fill="none" stroke="currentColor"/><rect x="16" y="26" width="28" height="8" rx="4" fill="currentColor"/></svg>'],
+   ['Assinatura','Como se fosse escrita à mão','<span style="font:34px Great Vibes,cursive">Assinatura</span>']
+  ]},
+  {k:'letra',type:'tiles',l:'Que tipo de letra combina mais?',o:[
+   ['Serifada clássica','Elegante, tradicional','<span style="font:600 26px Playfair Display,serif">Beleza</span>'],
+   ['Cursiva / manuscrita','Feminina, pessoal','<span style="font:36px Great Vibes,cursive">Beleza</span>'],
+   ['Sem serifa moderna','Limpa, atual','<span style="font:700 24px Montserrat,sans-serif;letter-spacing:.06em">BELEZA</span>'],
+   ['Mistura','Cursiva com letra moderna','<span><span style="font:30px Great Vibes,cursive">Beleza</span> <span style="font:500 13px Montserrat,sans-serif;letter-spacing:.2em">STUDIO</span></span>']
+  ]},
+  {k:'icone',type:'multi',l:'Algum elemento que gostaria de ver no símbolo?',o:['Silhueta de mulher','Cabelo / mechas','Tesoura','Pente ou escova','Flor','Folhas','Coroa','Formas abstratas','Brilho / estrela','Nenhum, só letras']},
+  {k:'evitar',type:'area',l:'Algo que você não quer ver na logo?',h:'Ex.: clichês, ícones, cores, estilos que lembram outro salão.'}
+ ]},
+ {id:'refs',t:'Referências',d:'Exemplos ajudam muito. Pode colar links do Instagram, Pinterest ou sites.',f:[
+  {k:'gosta',type:'area',l:'Marcas ou perfis que você admira (de qualquer área)',h:'Cole os links e diga o que gosta em cada um.'},
+  {k:'naogosta',type:'area',l:'Marcas ou perfis que você NÃO gosta e por quê'},
+  {k:'conc',type:'area',l:'Principais concorrentes em Goiânia',h:'Nome ou @ do Instagram. O que eles fazem bem e mal?'},
+  {k:'difer',type:'area',l:'O que faz o seu salão ser diferente deles?'}
+ ]},
+ {id:'pecas',t:'Peças e prazos',d:'Onde a nova marca vai aparecer.',f:[
+  {k:'aplic',type:'multi',l:'O que você precisa?',h:'As quatro primeiras já fazem parte do projeto.',o:['Logomarca','Paleta de cores','Pattern (estampa da marca)','Cartão de visita impresso','Cartão de visita digital','Fachada','Perfil e posts do Instagram','Uniforme / avental','Sacola ou embalagem','Tabela de preços','Cartão fidelidade','Vale-presente'],v:['Logomarca','Paleta de cores','Pattern (estampa da marca)','Cartão de visita impresso','Cartão de visita digital']},
+  {k:'cartao',type:'multi',l:'O que deve aparecer no cartão de visita?',o:['Nome do salão','Nome da profissional','Telefone / WhatsApp','Instagram','Endereço','Horário de funcionamento','QR Code para agendar','Lista de serviços']},
+  {k:'pattern',type:'area',l:'Onde imagina usar o pattern?',h:'Ex.: parede, papel de presente, sacolas, fundo dos posts, verso do cartão.'},
+  {k:'prazo',type:'date',l:'Para quando você precisa da marca pronta?'},
+  {k:'data',type:'text',l:'Tem alguma data importante?',h:'Inauguração, reforma, aniversário do salão…'},
+  {k:'decide',type:'text',l:'Quem vai aprovar a nova marca?',h:'Só você ou mais alguém (sócia, família)?'},
+  {k:'obs',type:'area',l:'Mais alguma coisa que devemos saber?'}
+ ]}
+];
+const KEY='rhavi-briefing-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const on=(k,v)=>(st[k]||[]).includes(v);
+const head=f=>`<label for="${f.k}">${f.l}${f.h?`<span class="hint">${f.h}</span>`:''}</label>`;
+const qhead=f=>`<div class="q" id="q-${f.k}">${f.l}${f.h?`<span class="hint">${f.h}</span>`:''}</div>`;
+function field(f){
+ const t=f.type;
+ if(t==='text'||t==='tel'||t==='date')return `<div class="f">${head(f)}<input id="${f.k}" type="${t}" data-k="${f.k}" value="${esc(st[f.k]||'')}"></div>`;
+ if(t==='area')return `<div class="f">${head(f)}<textarea id="${f.k}" data-k="${f.k}">${esc(st[f.k]||'')}</textarea></div>`;
+ if(t==='multi')return `<div class="f">${qhead(f)}<div class="chips" role="group" aria-labelledby="q-${f.k}">${f.o.map(o=>`<button type="button" class="chip" data-m="${f.k}" data-v="${esc(o)}" aria-pressed="${on(f.k,o)}">${esc(o)}</button>`).join('')}</div></div>`;
+ if(t==='pal')return `<div class="f">${qhead(f)}<div class="grid">${f.o.map(([n,c])=>`<button type="button" class="tile" data-m="${f.k}" data-v="${esc(n)}" aria-pressed="${on(f.k,n)}"><span class="sw">${c.map(x=>`<b style="background:${x}"></b>`).join('')}</span><strong>${esc(n)}</strong></button>`).join('')}</div></div>`;
+ if(t==='tiles')return `<div class="f">${qhead(f)}<div class="grid">${f.o.map(([n,d,s])=>`<button type="button" class="tile" data-m="${f.k}" data-v="${esc(n)}" aria-pressed="${on(f.k,n)}"><span class="spec" aria-hidden="true">${s}</span><strong>${esc(n)}</strong><em>${esc(d)}</em></button>`).join('')}</div></div>`;
+ if(t==='scales'){const v=st[f.k]||{};return `<div class="f">${qhead(f)}${f.o.map(([a,b],i)=>`<div class="sl"><span>${a}</span><input type="range" id="${f.k}${i}" min="1" max="5" step="1" value="${v[i]||3}" data-s="${f.k}" data-i="${i}" aria-label="${a} ou ${b}"><span>${b}</span></div>`).join('')}</div>`}
+}
+const defaults=()=>{for(const s of S)for(const f of s.f)if(st[f.k]===undefined&&f.v!==undefined)st[f.k]=f.v};
+const render=()=>document.getElementById('form').innerHTML=S.map(s=>`<section id="${s.id}" class="band"><div class="wrap"><h2>${s.t}</h2><p class="lead">${s.d}</p><div class="${s.f.length>3&&s.f.every(f=>['text','tel','date'].includes(f.type))?'two':''}">${s.f.map(field).join('')}</div></div></section>`).join('');
+defaults();render();
+const lvl=(a,b,n)=>({1:`Bem ${a.toLowerCase()}`,2:`Mais ${a.toLowerCase()}`,3:'No meio-termo',4:`Mais ${b.toLowerCase()}`,5:`Bem ${b.toLowerCase()}`})[n];
+function fmtDate(s){if(!s)return '';const[y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function summary(){
+ const L=['*BRIEFING DA NOVA MARCA*'];
+ for(const s of S){
+  const rows=[];
+  for(const f of s.f){
+   let v=st[f.k];
+   if(f.type==='scales'){if(v&&Object.keys(v).length)rows.push(`• ${f.o.map(([a,b],i)=>`${a} × ${b}: ${lvl(a,b,v[i]||3)}`).join('\n• ')}`);continue}
+   if(Array.isArray(v))v=v.join(', ');
+   if(f.type==='date')v=fmtDate(v);
+   if(v&&String(v).trim())rows.push(`• ${f.l.replace(/\?$/,'')}: ${String(v).trim()}`);
+  }
+  if(rows.length)L.push('',`*${s.t}*`,...rows);
+ }
+ return L.join('\n');
+}
+function progress(){
+ let n=0,d=0;
+ for(const s of S)for(const f of s.f){n++;const v=st[f.k];if(f.type==='scales'?v&&Object.keys(v).length:Array.isArray(v)?v.length:v&&String(v).trim())d++}
+ const p=Math.round(d/n*100);
+ document.getElementById('prog').style.width=p+'%';
+ document.getElementById('pct').textContent=p+'% respondido';
+}
+function sync(){
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ const t=summary();
+ document.getElementById('sum').textContent=t;
+ document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(t);
+ progress();
+}
+const form=document.getElementById('form');
+form.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.dataset.k){st[el.dataset.k]=el.value}
+ else if(el.dataset.s){st[el.dataset.s]={...(st[el.dataset.s]||{}),[el.dataset.i]:+el.value}}
+ sync();
+});
+form.addEventListener('click',e=>{
+ const b=e.target.closest('[data-m]');if(!b)return;
+ const k=b.dataset.m,v=b.dataset.v,a=st[k]||[];
+ const pressed=a.includes(v);
+ st[k]=pressed?a.filter(x=>x!==v):[...a,v];
+ b.setAttribute('aria-pressed',!pressed);
+ sync();
+});
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(summary());msg.textContent='Texto copiado. Agora é só colar no WhatsApp ou no e-mail.'}
+ catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='Não consegui copiar sozinho: o texto está selecionado, use Copiar do seu aparelho.'}
+});
+let armed=false;
+document.getElementById('clear').addEventListener('click',e=>{
+ if(!armed){armed=true;e.target.textContent='Tocar de novo para apagar';msg.textContent='Isso apaga todas as respostas deste aparelho.';setTimeout(()=>{armed=false;e.target.textContent='Apagar respostas';msg.textContent=''},4000);return}
+ try{localStorage.removeItem(KEY)}catch(x){}
+ st={};defaults();render();sync();armed=false;e.target.textContent='Apagar respostas';msg.textContent='Respostas apagadas.';
+});
+sync();
+}
+</script>
+</body>
+</html>
